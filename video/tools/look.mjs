@@ -1,0 +1,11 @@
+// Quick look with full errors: node tools/look.mjs out/a.jpg 4 1.2,3.4  (stops on the first error and says why; several browsers share the frames)
+import fs from 'fs'; import os from 'os'; import path from 'path'; import { execFileSync } from 'child_process'; import { launch } from './browser.mjs'; import { serve } from './serve.mjs';
+const [, , out, cols = 4, ts, n = 3, size = 640] = process.argv, H = Math.round(size * 9 / 16), T = ts.split(',').map(Number), srv = await serve(), d = fs.mkdtempSync(path.join(os.tmpdir(), 'look')), log = []; fs.mkdirSync(path.dirname(out), { recursive: true });
+const N = Math.min(+n, T.length); let bad = 0;
+await Promise.all(Array.from({ length: N }, async (_, k) => {
+  const b = await launch({ width: 320, height: 180 }), p = await b.newPage(); let dead; const err = new Promise((ok) => { p.on('pageerror', (e) => ok((dead = e.stack || String(e)))); p.on('console', (m) => m.type() === 'error' && !/favicon|404/.test(m.text()) && ok((dead = m.text()))); });
+  const t0 = Date.now(); await p.goto(`${srv.url}/preview.html?cap=1&rs=${size / 1920}&hs=${size / 1920}&ms=2&t=${T[k]}`); await Promise.race([p.waitForFunction('window.READY', { timeout: 100000 }), err]); if (k === 0) log.push(`ready ${Date.now() - t0} ms`);
+  for (let i = k; i < T.length && !dead; i += N) { const a = Date.now(); const r = await p.evaluate((t, w, h) => { try { F.frame(t); const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.drawImage(document.getElementById('gl'), 0, 0, w, h); x.drawImage(document.getElementById('hud'), 0, 0, w, h); x.fillStyle = '#999'; x.font = '13px sans-serif'; x.fillText(t.toFixed(2), 4, 14); return c.toDataURL('image/jpeg', 0.9); } catch (e) { return 'ERR ' + e.stack.slice(0, 600); } }, T[i], +size, H); if (r.startsWith('ERR')) { bad++; console.log(T[i], r); continue; } fs.writeFileSync(`${d}/${String(i).padStart(3, '0')}.jpg`, Buffer.from(r.split(',')[1], 'base64')); log.push(`${T[i]}:${Date.now() - a}`); }
+  if (dead) { bad++; if (k === 0) console.log('ERROR', dead.slice(0, 1200)); } await b.close();
+}));
+srv.close(); if (!bad) { execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', `${d}/%03d.jpg`, '-vf', `tile=${cols}x${Math.ceil(T.length / cols)}:padding=4`, '-frames:v', '1', '-q:v', '3', out]); } console.log(out, log.join(' ')); process.exit(bad ? 1 : 0);
