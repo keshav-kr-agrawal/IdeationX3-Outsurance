@@ -453,3 +453,50 @@ Worth stating, because it is the first thing a good underwriter will ask.
 
 Where a number in this document is not in one of these two lists, it is arithmetic on the
 rows above and is shown as such.
+
+---
+
+## Term-life module (new for this entry)
+
+[`term_life.py`](term_life.py) is the new term-product layer described above,
+written for this entry as a working, standard-library-only Python module. It
+does not replace the existing May 2026 engine; it is the life-product model
+that engine would feed: extracted lab values in, priced term decision with
+the reason shown out.
+
+What it contains:
+
+- **Mortality bands** by age, with auditable multiplier bands for BMI, HbA1c,
+  LDL cholesterol, systolic blood pressure and smoking status. Every band
+  that fires is named in the output, so an underwriter can point at the exact
+  row that priced the case.
+- **Term product model**: recommended sum assured at the 10x-income benchmark
+  (against the 3.1x average actually held), term to age 65 by default with
+  maturity capped at 70, level annual/monthly premium from discounted
+  mortality over the term, and the loading shown separately from the
+  standard premium.
+- **Decision**: standard, loaded, refer to a human underwriter, or postpone,
+  with a Low/Moderate/High/Critical risk tier.
+- **Reason**: one plain-English paragraph naming the values that drove the
+  price, plus counterfactuals — what would change it, and by how much
+  (for example, bringing HbA1c under 5.7%, or quitting smoking for 12 months).
+- **Disclosure/audit log**: every decision can be appended to a hash-chained
+  JSON log (`DecisionLog`), committing each entry to the previous entry's
+  hash, so a past decision cannot be edited or deleted without breaking
+  verification. That log is the record shown to the customer and underwriter.
+
+Bands and rates in the module are illustrative pilot placeholders, labelled
+as such in every output; in the pilot they are replaced by the partner
+insurer's filed mortality table and underwriting manual. The structure —
+band, multiplier, price, reason, audit entry — is what carries over.
+
+Usage:
+
+```bash
+python3 term_life.py                     # demo applicant, loaded case
+python3 term_life.py --age 28 --bmi 22 --hba1c 5.2 --ldl 90 \
+    --systolic 112 --diastolic 72        # standard case
+python3 term_life.py --income 1200000 --hba1c 6.1 --smoking current \
+    --log decisions.json --json          # priced, logged, machine-readable
+python3 -m unittest test_term_life -v    # 12 tests
+```
