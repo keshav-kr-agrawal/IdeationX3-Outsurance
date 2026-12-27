@@ -1,5 +1,7 @@
 # SavePoint: the winning idea for IdeationX 3.0
 
+> **Superseded by [ishan2.md](ishan2.md)**, which prices the right to increase and updates the score, product and slide numbers.
+
 Team Codekrafters. Analysis run with the `hackathon-winner` method, 27 December 2026.
 
 **Pitch:** SavePoint is a small life cover that keeps your health rating from the day you buy it, so you can
