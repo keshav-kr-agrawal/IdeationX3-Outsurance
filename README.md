@@ -1,3 +1,6 @@
+> **Final idea: Shukriya**, the life cover you give your parents as a thank-you with your first salary.
+> See [Ishan_Improvement.md](Ishan_Improvement.md). The plan below is our earlier underwriting idea.
+
 # Term life, underwritten from a lab report, with the reason shown
 
 **IdeationX 3.0, Round 1. Team Codekrafters, Bangalore Institute of Technology.**
