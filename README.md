@@ -61,7 +61,7 @@ becomes expensive in three ways at once.
 - **It costs days.** Our working figure, from what insurers and distributors describe rather
   than from a published statistic, is about a week to ten days from proposal to decision.
   Treat that as our observation, not a cited number.
-- **It costs the sale.** 61% of SBI Life's individual APE comes through bancassurance
+- **It costs the sale.** 61% of SBI Life's APE comes through bancassurance
   *(SBI Life Integrated Annual Report 2024-25)*. A bank branch is the worst place in India to
   ask a customer to come back next week with a blood test. The relationship manager has one
   sitting to close, so the case that would need medicals is the case that quietly does not
@@ -215,9 +215,9 @@ override rate by segment.
   in 2024-25, down 7.39%, and life penetration down to 2.7% of GDP from 2.8%.
   *(IRDAI Annual Report 2024-25, Table I.9 and para I.2.1.8.)* Growth has to come from
   cheaper, faster decisions rather than from more agents.
-- **The distribution is concentrated where the friction is worst.** 61% of SBI Life's
-  individual APE comes through bancassurance *(SBI Life Integrated Annual Report 2024-25)*.
-  A counter sale cannot absorb a week-long medical.
+- **The distribution is concentrated where the friction is worst.** 61% of SBI Life's APE
+  comes through bancassurance *(SBI Life Integrated Annual Report 2024-25)*. A counter sale
+  cannot absorb a week-long medical.
 - **Insurers are already pushing protection digitally.** SBI Life launched individual
   protection on digital distribution in FY25 *(same annual report)*. Digital issuance only
   works if the underwriting decision is instant and defensible.
@@ -438,7 +438,7 @@ Worth stating, because it is the first thing a good underwriter will ask.
 | Life insurance penetration 2.7% of GDP in 2024-25, down from 2.8% | IRDAI Annual Report 2024-25, para I.2.1.8, Table I.7 |
 | Cover averages 3.1 times income against a 10 times benchmark; 81% believe under 10 times is enough; perceived 6.4 times; sum assured 70% of GDP against 251% US, 143% Thailand, 153% Malaysia | Bajaj Allianz Life Underinsurance Survey 2025 with NielsenIQ, 2,000 respondents, reported by Business Standard, 26 March 2025 |
 | Average age of first-time buyer fell from 33 to 28 | Same survey |
-| 61% of SBI Life's individual APE from bancassurance, agency at 30% | SBI Life Integrated Annual Report 2024-25 |
+| 61% of SBI Life's APE from bancassurance; agency at 30% of individual APE | SBI Life Integrated Annual Report 2024-25 |
 | Engine capabilities, 154-plan catalogue, six agent tools, 7 stress scenarios, live URL | https://github.com/vigneshbs33/outsurance |
 
 **Our estimates, labelled as such throughout**
