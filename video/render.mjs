@@ -1,0 +1,11 @@
+import {createRequire} from 'module';import http from 'http';import fs from 'fs';import {spawn} from 'child_process';
+const pw=createRequire(import.meta.url)(process.env.PW||'playwright');
+const mt={js:'text/javascript',html:'text/html'};const srv=http.createServer((q,r)=>{const f='.'+q.url.split('?')[0];fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':mt[f.split('.').pop()]||'application/octet-stream'});r.end(d)})}).listen(0);
+await new Promise(r=>srv.once('listening',r));
+const b=await pw.chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1280,height:720}});p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>m.type()=='error'&&console.log('C',m.text()));
+await p.goto(`http://127.0.0.1:${srv.address().port}/f.html`);await p.waitForFunction('window.ready',null,{timeout:30000});
+const [,,mode,...a]=process.argv;const grab=async(ts,q=.93)=>p.evaluate(async([ts,q])=>{const r=[];for(const t of ts){draw(t);r.push(document.getElementById('o').toDataURL('image/jpeg',q).split(',')[1])}return r},[ts,q]);
+if(mode=='info')console.log(JSON.stringify(await p.evaluate(()=>({total:TL.total,cut:cutAt,s:SH.map(s=>[+s.a.toFixed(2),+s.b.toFixed(2),s.n])}))));
+if(mode=='sheet'){const ts=a[1]=='mid'?await p.evaluate(([i,n])=>SH.filter((_,j)=>j%n==i).flatMap(s=>[mix2(s,.3),mix2(s,.85)]).map(x=>x),[+a[2],+a[3]]).catch(()=>[]):a.slice(1).map(Number);const t0=Date.now();const im=await grab(ts,.85);console.log('ms/frame',(Date.now()-t0)/ts.length);im.forEach((d,i)=>fs.writeFileSync(`${a[0]}${String(ts[i].toFixed(2)).padStart(6,'0')}.jpg`,Buffer.from(d,'base64')))}
+if(mode=='vid'){const [out,n0,n1,fps]=[a[0],+a[1],+a[2],+a[3]];const ff=spawn('ffmpeg',['-y','-v','error','-f','image2pipe','-c:v','mjpeg','-r',fps,'-i','-','-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p',out]);const t0=Date.now();for(let n=n0;n<n1;n+=6){const im=await grab(Array.from({length:Math.min(6,n1-n)},(_,i)=>(n+i)/fps));for(const d of im)ff.stdin.write(Buffer.from(d,'base64'))}ff.stdin.end();await new Promise(r=>ff.on('close',r));console.log(out,n1-n0,'frames',(Date.now()-t0)/1000,'s')}
+await b.close();srv.close();

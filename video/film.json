@@ -1,0 +1,217 @@
+{
+ "title": "Shukriya",
+ "event": "SBI Life IdeationX 3.0",
+ "maxSeconds": 118,
+ "voice": "en-IN-PrabhatNeural",
+ "rate": "-2%",
+ "key": -3,
+ "lead": 1.6,
+ "lines": [
+  {
+   "k": "open",
+   "chapter": "First salary",
+   "mood": "tense",
+   "gap": 0.5,
+   "text": "It's the first of the month. On the last bus home, a phone lights up."
+  },
+  {
+   "k": "riya",
+   "chapter": "First salary",
+   "mood": "sparse",
+   "gap": 0.7,
+   "text": "Riya is twenty-three, and this is her very first salary."
+  },
+  {
+   "k": "wall",
+   "chapter": "The barrier",
+   "mood": "tense",
+   "gap": 0.7,
+   "text": "Nobody on this bus is thinking about life insurance. It's sold for a wife, a child, a home loan. Riya has none of them."
+  },
+  {
+   "k": "ask",
+   "chapter": "The shift",
+   "mood": "sparse",
+   "gap": 0.8,
+   "text": "But she already knows who this salary is for. So what if your first policy was a thank you?"
+  },
+  {
+   "k": "prod",
+   "chapter": "Shukriya",
+   "mood": "open",
+   "gap": 0.6,
+   "text": "This is Shukriya. A small life cover on Riya, with her parents as nominees. She sees the price, and the reason behind it."
+  },
+  {
+   "k": "note",
+   "chapter": "The gift",
+   "mood": "sparse",
+   "gap": 0.3,
+   "text": "Then, she says it in her own voice."
+  },
+  {
+   "k": "maa",
+   "chapter": "The gift",
+   "mood": "silence",
+   "gap": 6.2,
+   "voice": "en-IN-NeerjaNeural",
+   "text": "Maa, Papa. My first salary is for you."
+  },
+  {
+   "k": "grow",
+   "chapter": "It grows",
+   "mood": "open",
+   "gap": 0.5,
+   "text": "And it keeps the healthy rating she has today. At twenty-four, twenty-seven, thirty and thirty-three, she can raise her cover, up to one crore, with no new medical tests."
+  },
+  {
+   "k": "cost",
+   "chapter": "It grows",
+   "mood": "open",
+   "gap": 0.7,
+   "text": "In our model, it starts at about two hundred and fourteen rupees a month."
+  },
+  {
+   "k": "end",
+   "chapter": "Close",
+   "mood": "finale",
+   "gap": 0.6,
+   "text": "A policy usually speaks once, on the worst day. This one speaks on the day it's given."
+  },
+  {
+   "k": "name",
+   "chapter": "Close",
+   "mood": "finale",
+   "gap": 3.2,
+   "text": "Shukriya."
+  }
+ ],
+ "cues": [
+  {
+   "sfx": "whoosh",
+   "at": "open",
+   "g": 0.5,
+   "dx": 0.6
+  },
+  {
+   "sfx": "pluck",
+   "at": "open:lights",
+   "g": 0.5,
+   "n": 2,
+   "step": 0.12,
+   "rise": 5
+  },
+  {
+   "sfx": "tick",
+   "at": "riya:this",
+   "g": 0.3
+  },
+  {
+   "sfx": "hit",
+   "at": "wall:wife",
+   "g": 0.35
+  },
+  {
+   "sfx": "hit",
+   "at": "wall:child",
+   "g": 0.35
+  },
+  {
+   "sfx": "hit",
+   "at": "wall:home",
+   "g": 0.4
+  },
+  {
+   "sfx": "pluck",
+   "at": "ask:thank",
+   "g": 0.4,
+   "n": 3,
+   "step": 0.13,
+   "rise": 4
+  },
+  {
+   "sfx": "stamp",
+   "at": "prod:Shukriya",
+   "g": 0.35
+  },
+  {
+   "sfx": "tick",
+   "at": "prod:small",
+   "g": 0.4
+  },
+  {
+   "sfx": "tick",
+   "at": "prod:parents",
+   "g": 0.4
+  },
+  {
+   "sfx": "tick",
+   "at": "prod:price",
+   "g": 0.4
+  },
+  {
+   "sfx": "pluck",
+   "at": "prod:reason",
+   "g": 0.3
+  },
+  {
+   "sfx": "click",
+   "at": "note:voice",
+   "g": 0.4
+  },
+  {
+   "sfx": "riser",
+   "at": "maa:end",
+   "g": 0.3,
+   "dx": -0.5
+  },
+  {
+   "sfx": "pluck",
+   "at": "maa:end",
+   "g": 0.45,
+   "dx": 0.55,
+   "n": 4,
+   "step": 0.16,
+   "rise": 3
+  },
+  {
+   "sfx": "stamp",
+   "at": "grow:twenty",
+   "g": 0.35
+  },
+  {
+   "sfx": "stamp",
+   "at": "grow:twenty:2",
+   "g": 0.38,
+   "rate": 1.08
+  },
+  {
+   "sfx": "stamp",
+   "at": "grow:thirty",
+   "g": 0.4,
+   "rate": 1.15
+  },
+  {
+   "sfx": "boom",
+   "at": "grow:thirty:2",
+   "g": 0.5
+  },
+  {
+   "sfx": "pluck",
+   "at": "grow:no",
+   "g": 0.35,
+   "n": 2,
+   "rise": 5
+  },
+  {
+   "sfx": "stamp",
+   "at": "cost:two",
+   "g": 0.4
+  },
+  {
+   "sfx": "boom",
+   "at": "name:Shukriya",
+   "g": 0.3
+  }
+ ]
+}
